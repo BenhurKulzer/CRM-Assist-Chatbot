@@ -1,5 +1,6 @@
 import { createInterface } from "node:readline/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { CrmChatbot, profileText, summarizeLocal } from "./crm.ts";
 import { MessageRepository } from "./messageRepository.ts";
 import { createChatBackend } from "./openrouter.ts";
@@ -35,8 +36,9 @@ async function main(): Promise<void> {
   const clientId = argValue(args, "--client") ?? "cliente-demo";
   const sessionId = argValue(args, "--session") ?? clientId;
   const noMemory = args.includes("--no-memory");
+  // fileURLToPath (não .pathname): caminhos com espaços vêm %20-encoded na URL.
   const dbPath = argValue(args, "--db")
-    ?? join(new URL("..", import.meta.url).pathname, "crm_memory.db");
+    ?? join(fileURLToPath(new URL("..", import.meta.url)), "crm_memory.db");
 
   const controller = new AbortController();
   const backend = createChatBackend({

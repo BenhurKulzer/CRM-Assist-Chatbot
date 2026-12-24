@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -431,6 +431,19 @@ test("CLI: entrada sensível é barrada localmente e /perfil não chama o modelo
     assert.match(result.stdout, /Nenhum fato registrado/);
     assert.ok(!result.stdout.includes("segredo123"));
   } finally { cleanup(); }
+});
+
+test("CLI sem --db usa o caminho padrão do projeto mesmo com espaços (regressão %20)", () => {
+  const defaultDb = join(projectRoot, "crm_memory.db");
+  const existedBefore = existsSync(defaultDb);
+  const result = spawnSync(process.execPath, [join(projectRoot, "src/chatbot.ts")], {
+    encoding: "utf8",
+    input: "sair\n",
+    env: { ...process.env, OPENROUTER_API_KEY: "fake-unused" },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Sessão .* encerrada/);
+  if (!existedBefore) rmSync(defaultDb, { force: true });
 });
 
 test("normalize remove acentos para casamento de termos", () => {

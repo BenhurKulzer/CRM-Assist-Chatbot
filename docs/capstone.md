@@ -203,14 +203,14 @@ fato simplesmente não está no contexto. A validação com modelo real exige
   usuário truncadas, não sintetiza como um resumo por LLM.
 - SQLite local em arquivo único, um processo por vez: suficiente para CLI
   demonstrativa, não para atendimento concorrente em produção.
-- As 28 verificações automatizadas (`npm test`) e o relatório offline
+- As 29 verificações automatizadas (`npm test`) e o relatório offline
   provam o mecanismo de memória; a qualidade linguística das respostas com
   modelo real depende do provedor/modelo configurados.
 
 ## Como executar as evidências
 
 ```bash
-npm test                                   # 28 testes, sem rede nem chave
+npm test                                   # 29 testes, sem rede nem chave
 npm run evaluate -- --offline --runs=2     # regenera docs/outputs-offline.json
 npm run env:setup                          # cria .env a partir de .env.example
 # com OPENROUTER_API_KEY no .env:

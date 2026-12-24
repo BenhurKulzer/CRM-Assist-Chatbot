@@ -36,7 +36,7 @@ LLMs are stateless — the application owns the memory. This project implements 
 - **Context compression:** sliding window (20 turns), token estimation (~3 chars/token), `maybeCompress` summarizing the oldest half (LLM summarizer in live mode, local extractive fallback otherwise), `stitchContext` assembly.
 - **Input/output validation:** sensitive-data blocking + redaction before persistence; hallucination-signal output guard with safe fallback.
 - **Resilience:** buffered SSE streaming, up to 3 retries with exponential backoff, `Retry-After` respect, local rate limiting, clean `Ctrl+C`.
-- **Automated proof:** 28 tests and a 6-scenario evaluator runnable offline (simulated backend) or live (OpenRouter), with a with/without-memory comparison.
+- **Automated proof:** 29 tests and a 6-scenario evaluator runnable offline (simulated backend) or live (OpenRouter), with a with/without-memory comparison.
 
 ---
 
@@ -82,7 +82,7 @@ Memory pipeline per turn: **load state → extract/persist facts → retrieve re
 | [src/openrouter.ts](src/openrouter.ts) | OpenRouter HTTP client, buffered SSE text streaming, retry, rate limiter |
 | [src/scenarios.ts](src/scenarios.ts) | 6 multi-turn acceptance scenarios (seed + query, with/without expectations) |
 | [src/evaluate.ts](src/evaluate.ts) | Offline simulator backend + with/without-memory evaluator and JSON report |
-| [tests/crm.test.ts](tests/crm.test.ts) | 28 unit/integration tests (no network, no API key) |
+| [tests/crm.test.ts](tests/crm.test.ts) | 29 unit/integration tests (no network, no API key) |
 | [docs/capstone.md](docs/capstone.md) | Detailed memory, retrieval, compression, and comparison analysis (pt-BR) |
 | [docs/outputs-offline.json](docs/outputs-offline.json) | Generated offline comparison report |
 | [.env.example](.env.example) | Environment variable template |
@@ -166,7 +166,7 @@ Assistente: ... PED-1042 ... boleto ... dia 10 ...
 npm test
 ```
 
-28 tests cover: offline comparison metrics, typed fact extraction (and questions never becoming facts), relevance filtering (irrelevant queries retrieve nothing), preference upsert, session restore across repository instances, cross-session fact memory, no-memory mode persisting nothing, `/esquecer`, sliding window, token estimation, `maybeCompress`/`stitchContext`, input/output guardrails (invalid input never persisted; hallucinated output replaced by fallback), compression with old facts still answered, SSE fragmentation/Unicode/CRLF, HTTP-200 embedded errors, retry/`Retry-After`, rate limiting, and CLI behavior with a fake key.
+29 tests cover: offline comparison metrics, typed fact extraction (and questions never becoming facts), relevance filtering (irrelevant queries retrieve nothing), preference upsert, session restore across repository instances, cross-session fact memory, no-memory mode persisting nothing, `/esquecer`, sliding window, token estimation, `maybeCompress`/`stitchContext`, input/output guardrails (invalid input never persisted; hallucinated output replaced by fallback), compression with old facts still answered, SSE fragmentation/Unicode/CRLF, HTTP-200 embedded errors, retry/`Retry-After`, rate limiting, and CLI behavior with a fake key.
 
 ### Offline evaluation (simulated backend)
 
