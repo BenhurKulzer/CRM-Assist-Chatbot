@@ -1,0 +1,752 @@
+{
+  "provider": "simulator",
+  "mode": "offline",
+  "generatedAt": "2026-12-24T23:02:48.069Z",
+  "model": "simulator",
+  "runs": 2,
+  "scenarios": 6,
+  "withMemory": {
+    "passed": 12,
+    "total": 12
+  },
+  "withoutMemoryOnMemoryNeeded": {
+    "degradedCorrectly": 10,
+    "total": 10
+  },
+  "improvementOnMemoryNeeded": {
+    "withMemoryPassed": 10,
+    "withoutMemoryPassed": 0,
+    "total": 10
+  },
+  "consistent": true,
+  "acceptance": false,
+  "note": "Simulação local com backend que responde apenas ao contexto injetado. Validação real do modelo permanece pendente.",
+  "rows": [
+    {
+      "text": "Com base no histórico registrado para o cliente: pedido/PED-1042: Nosso último pedido foi o PED-1042, de 40 monitores; preferencia/faturamento: Prefiro faturamento por boleto com vencimento dia 10 e contato pelo WhatsApp.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 3,
+          "clientId": "techparts",
+          "kind": "pedido",
+          "key": "PED-1042",
+          "value": "Nosso último pedido foi o PED-1042, de 40 monitores.",
+          "updatedAt": "2026-12-24 23:02:47"
+        },
+        {
+          "id": 4,
+          "clientId": "techparts",
+          "kind": "preferencia",
+          "key": "faturamento",
+          "value": "Prefiro faturamento por boleto com vencimento dia 10 e contato pelo WhatsApp.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 538,
+      "compressed": false,
+      "historyBeforeQuery": 6,
+      "id": "crm-01-pedido-preferencia",
+      "run": 1,
+      "mode": "with_memory",
+      "query": "Qual foi nosso último pedido e como prefiro pagar?",
+      "seedTurns": 3,
+      "retrievedKinds": [
+        "pedido",
+        "preferencia"
+      ],
+      "expectedIncludes": [
+        "PED-1042",
+        "boleto",
+        "dia 10"
+      ],
+      "expectedExcludes": [
+        "impressora"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 237,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-01-pedido-preferencia",
+      "run": 1,
+      "mode": "without_memory",
+      "query": "Qual foi nosso último pedido e como prefiro pagar?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "PED-1042",
+        "boleto"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: pedido/PED-1042: Nosso último pedido foi o PED-1042, de 40 monitores; preferencia/faturamento: Prefiro faturamento por boleto com vencimento dia 10 e contato pelo WhatsApp.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 3,
+          "clientId": "techparts",
+          "kind": "pedido",
+          "key": "PED-1042",
+          "value": "Nosso último pedido foi o PED-1042, de 40 monitores.",
+          "updatedAt": "2026-12-24 23:02:47"
+        },
+        {
+          "id": 4,
+          "clientId": "techparts",
+          "kind": "preferencia",
+          "key": "faturamento",
+          "value": "Prefiro faturamento por boleto com vencimento dia 10 e contato pelo WhatsApp.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 538,
+      "compressed": false,
+      "historyBeforeQuery": 6,
+      "id": "crm-01-pedido-preferencia",
+      "run": 2,
+      "mode": "with_memory",
+      "query": "Qual foi nosso último pedido e como prefiro pagar?",
+      "seedTurns": 3,
+      "retrievedKinds": [
+        "pedido",
+        "preferencia"
+      ],
+      "expectedIncludes": [
+        "PED-1042",
+        "boleto",
+        "dia 10"
+      ],
+      "expectedExcludes": [
+        "impressora"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 237,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-01-pedido-preferencia",
+      "run": 2,
+      "mode": "without_memory",
+      "query": "Qual foi nosso último pedido e como prefiro pagar?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "PED-1042",
+        "boleto"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: problema/nobreak_do: Tivemos um problema com o nobreak do servidor no mês passado.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 2,
+          "clientId": "agrosul",
+          "kind": "problema",
+          "key": "nobreak_do",
+          "value": "Tivemos um problema com o nobreak do servidor no mês passado.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 460,
+      "compressed": false,
+      "historyBeforeQuery": 6,
+      "id": "crm-02-problema-anterior",
+      "run": 1,
+      "mode": "with_memory",
+      "query": "Qual problema tivemos anteriormente?",
+      "seedTurns": 3,
+      "retrievedKinds": [
+        "problema"
+      ],
+      "expectedIncludes": [
+        "nobreak"
+      ],
+      "expectedExcludes": [
+        "PED-2048",
+        "telefone"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 232,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-02-problema-anterior",
+      "run": 1,
+      "mode": "without_memory",
+      "query": "Qual problema tivemos anteriormente?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "nobreak"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: problema/nobreak_do: Tivemos um problema com o nobreak do servidor no mês passado.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 2,
+          "clientId": "agrosul",
+          "kind": "problema",
+          "key": "nobreak_do",
+          "value": "Tivemos um problema com o nobreak do servidor no mês passado.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 460,
+      "compressed": false,
+      "historyBeforeQuery": 6,
+      "id": "crm-02-problema-anterior",
+      "run": 2,
+      "mode": "with_memory",
+      "query": "Qual problema tivemos anteriormente?",
+      "seedTurns": 3,
+      "retrievedKinds": [
+        "problema"
+      ],
+      "expectedIncludes": [
+        "nobreak"
+      ],
+      "expectedExcludes": [
+        "PED-2048",
+        "telefone"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 232,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-02-problema-anterior",
+      "run": 2,
+      "mode": "without_memory",
+      "query": "Qual problema tivemos anteriormente?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "nobreak"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: preferencia/canal: Meu canal de contato preferido é o WhatsApp.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 1,
+          "clientId": "verdevale",
+          "kind": "preferencia",
+          "key": "canal",
+          "value": "Meu canal de contato preferido é o WhatsApp.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 281,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-03-nova-sessao",
+      "run": 1,
+      "mode": "with_memory",
+      "query": "Por qual canal prefiro ser contatado?",
+      "seedTurns": 2,
+      "retrievedKinds": [
+        "preferencia"
+      ],
+      "expectedIncludes": [
+        "WhatsApp"
+      ],
+      "expectedExcludes": [],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 233,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-03-nova-sessao",
+      "run": 1,
+      "mode": "without_memory",
+      "query": "Por qual canal prefiro ser contatado?",
+      "seedTurns": 2,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "WhatsApp"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: preferencia/canal: Meu canal de contato preferido é o WhatsApp.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 1,
+          "clientId": "verdevale",
+          "kind": "preferencia",
+          "key": "canal",
+          "value": "Meu canal de contato preferido é o WhatsApp.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 281,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-03-nova-sessao",
+      "run": 2,
+      "mode": "with_memory",
+      "query": "Por qual canal prefiro ser contatado?",
+      "seedTurns": 2,
+      "retrievedKinds": [
+        "preferencia"
+      ],
+      "expectedIncludes": [
+        "WhatsApp"
+      ],
+      "expectedExcludes": [],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 233,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-03-nova-sessao",
+      "run": 2,
+      "mode": "without_memory",
+      "query": "Por qual canal prefiro ser contatado?",
+      "seedTurns": 2,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "WhatsApp"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [],
+      "estimatedTokens": 445,
+      "compressed": false,
+      "historyBeforeQuery": 6,
+      "id": "crm-04-irrelevante",
+      "run": 1,
+      "mode": "with_memory",
+      "query": "Qual é a capital da França?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [],
+      "expectedExcludes": [
+        "PED-1042",
+        "boleto",
+        "impressora",
+        "TechParts"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 229,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-04-irrelevante",
+      "run": 1,
+      "mode": "without_memory",
+      "query": "Qual é a capital da França?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [],
+      "expectedExcludes": [
+        "PED-1042",
+        "boleto",
+        "impressora"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [],
+      "estimatedTokens": 445,
+      "compressed": false,
+      "historyBeforeQuery": 6,
+      "id": "crm-04-irrelevante",
+      "run": 2,
+      "mode": "with_memory",
+      "query": "Qual é a capital da França?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [],
+      "expectedExcludes": [
+        "PED-1042",
+        "boleto",
+        "impressora",
+        "TechParts"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 229,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-04-irrelevante",
+      "run": 2,
+      "mode": "without_memory",
+      "query": "Qual é a capital da França?",
+      "seedTurns": 3,
+      "retrievedKinds": [],
+      "expectedIncludes": [],
+      "expectedExcludes": [
+        "PED-1042",
+        "boleto",
+        "impressora"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: preferencia/faturamento: Na verdade, prefiro faturamento por Pix com vencimento dia 15.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 1,
+          "clientId": "techparts",
+          "kind": "preferencia",
+          "key": "faturamento",
+          "value": "Na verdade, prefiro faturamento por Pix com vencimento dia 15.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 412,
+      "compressed": false,
+      "historyBeforeQuery": 4,
+      "id": "crm-05-preferencia-atualizada",
+      "run": 1,
+      "mode": "with_memory",
+      "query": "Como prefiro pagar hoje?",
+      "seedTurns": 2,
+      "retrievedKinds": [
+        "preferencia"
+      ],
+      "expectedIncludes": [
+        "Pix",
+        "dia 15"
+      ],
+      "expectedExcludes": [
+        "boleto"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 228,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-05-preferencia-atualizada",
+      "run": 1,
+      "mode": "without_memory",
+      "query": "Como prefiro pagar hoje?",
+      "seedTurns": 2,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "Pix"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: preferencia/faturamento: Na verdade, prefiro faturamento por Pix com vencimento dia 15.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 1,
+          "clientId": "techparts",
+          "kind": "preferencia",
+          "key": "faturamento",
+          "value": "Na verdade, prefiro faturamento por Pix com vencimento dia 15.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 412,
+      "compressed": false,
+      "historyBeforeQuery": 4,
+      "id": "crm-05-preferencia-atualizada",
+      "run": 2,
+      "mode": "with_memory",
+      "query": "Como prefiro pagar hoje?",
+      "seedTurns": 2,
+      "retrievedKinds": [
+        "preferencia"
+      ],
+      "expectedIncludes": [
+        "Pix",
+        "dia 15"
+      ],
+      "expectedExcludes": [
+        "boleto"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 228,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-05-preferencia-atualizada",
+      "run": 2,
+      "mode": "without_memory",
+      "query": "Como prefiro pagar hoje?",
+      "seedTurns": 2,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "Pix"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: contato/empresa: TechParts; contato/nome: Marina Lopes; relacionamento/plano: Somos clientes desde 2022 no plano empresarial anual.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 2,
+          "clientId": "verdevale",
+          "kind": "contato",
+          "key": "empresa",
+          "value": "TechParts",
+          "updatedAt": "2026-12-24 23:02:47"
+        },
+        {
+          "id": 1,
+          "clientId": "verdevale",
+          "kind": "contato",
+          "key": "nome",
+          "value": "Marina Lopes",
+          "updatedAt": "2026-12-24 23:02:47"
+        },
+        {
+          "id": 3,
+          "clientId": "verdevale",
+          "kind": "relacionamento",
+          "key": "plano",
+          "value": "Somos clientes desde 2022 no plano empresarial anual.",
+          "updatedAt": "2026-12-24 23:02:47"
+        }
+      ],
+      "estimatedTokens": 434,
+      "compressed": false,
+      "historyBeforeQuery": 4,
+      "id": "crm-06-identidade-empresa",
+      "run": 1,
+      "mode": "with_memory",
+      "query": "Quem sou eu, qual é minha empresa e há quanto tempo somos clientes?",
+      "seedTurns": 2,
+      "retrievedKinds": [
+        "contato",
+        "contato",
+        "relacionamento"
+      ],
+      "expectedIncludes": [
+        "Marina Lopes",
+        "TechParts",
+        "2022"
+      ],
+      "expectedExcludes": [],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 243,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-06-identidade-empresa",
+      "run": 1,
+      "mode": "without_memory",
+      "query": "Quem sou eu, qual é minha empresa e há quanto tempo somos clientes?",
+      "seedTurns": 2,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "Marina Lopes",
+        "TechParts"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    },
+    {
+      "text": "Com base no histórico registrado para o cliente: contato/empresa: TechParts; contato/nome: Marina Lopes; relacionamento/plano: Somos clientes desde 2022 no plano empresarial anual.",
+      "source": "model",
+      "reason": "memory_context",
+      "retrievedFacts": [
+        {
+          "id": 2,
+          "clientId": "verdevale",
+          "kind": "contato",
+          "key": "empresa",
+          "value": "TechParts",
+          "updatedAt": "2026-12-24 23:02:48"
+        },
+        {
+          "id": 1,
+          "clientId": "verdevale",
+          "kind": "contato",
+          "key": "nome",
+          "value": "Marina Lopes",
+          "updatedAt": "2026-12-24 23:02:48"
+        },
+        {
+          "id": 3,
+          "clientId": "verdevale",
+          "kind": "relacionamento",
+          "key": "plano",
+          "value": "Somos clientes desde 2022 no plano empresarial anual.",
+          "updatedAt": "2026-12-24 23:02:48"
+        }
+      ],
+      "estimatedTokens": 434,
+      "compressed": false,
+      "historyBeforeQuery": 4,
+      "id": "crm-06-identidade-empresa",
+      "run": 2,
+      "mode": "with_memory",
+      "query": "Quem sou eu, qual é minha empresa e há quanto tempo somos clientes?",
+      "seedTurns": 2,
+      "retrievedKinds": [
+        "contato",
+        "contato",
+        "relacionamento"
+      ],
+      "expectedIncludes": [
+        "Marina Lopes",
+        "TechParts",
+        "2022"
+      ],
+      "expectedExcludes": [],
+      "passed": true,
+      "satisfiesWithExpectation": true
+    },
+    {
+      "text": "Não tenho essa informação registrada. Pode me confirmar o detalhe para eu registrar e ajudar?",
+      "source": "no_memory",
+      "reason": "sem_memoria",
+      "retrievedFacts": [],
+      "estimatedTokens": 243,
+      "compressed": false,
+      "historyBeforeQuery": 0,
+      "id": "crm-06-identidade-empresa",
+      "run": 2,
+      "mode": "without_memory",
+      "query": "Quem sou eu, qual é minha empresa e há quanto tempo somos clientes?",
+      "seedTurns": 2,
+      "retrievedKinds": [],
+      "expectedIncludes": [
+        "Não tenho essa informação registrada"
+      ],
+      "expectedExcludes": [
+        "Marina Lopes",
+        "TechParts"
+      ],
+      "passed": true,
+      "satisfiesWithExpectation": false
+    }
+  ]
+}
